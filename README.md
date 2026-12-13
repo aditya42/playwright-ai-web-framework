@@ -139,3 +139,15 @@ The workflow runs on:
 - Manual trigger from GitHub Actions
 
 It installs dependencies, installs Chromium, runs Pytest, and uploads the HTML report artifact.
+
+### Guarded locator recovery
+
+Use agent.perform with a reviewed Fingerprint, a single action and a callback returning True
+only after the business outcome is visible. See tests/specs/test_ai_self_healing.py.
+Exact role and accessible name are mandatory in this mode. Add a control_id or test_id
+when labels repeat. A conflicting anchor, hidden or disabled element is ineligible.
+Ambiguity aborts the operation. Resolution uses the current DOM, so wait for page readiness first.
+Audit logs include a hashed locator key and the chosen strategy. Review fallback events before
+editing page objects. Legacy run without a fingerprint trusts caller-supplied selectors.
+
+Install Chromium with python -m playwright install chromium and run python -m pytest tests/unit.
